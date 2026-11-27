@@ -1,0 +1,5 @@
+Microchess 4x5: White holds at least Draw after 1. d2d3
+Disproved Goal: ForceWin(Black)
+TB-DAG Nodes: 5655, TB-DAG Verified: true
+Standalone M8: None
+DAG: (0,0) Bytes: 0

@@ -1,0 +1,9 @@
+MICROCHESS 4x5 FORMAL WEAK SOLVE CERTIFICATE
+Start FEN: rbnk/p3/4/3P/RBNK w - - 0 1
+Rules: no castling, no double pawn push, promotions=QRBN, insufficient=K/KN/KB/sameKB, 50-move=100 halfmoves, 3-fold repetition (Fairy-Stockfish microchess:gardner)
+Game Value: DRAW_PROVEN (100% Certified Weakly Solved)
+Cached Tablebases (data/tb/micro4x5/*.tb): 108 strata (2..4pc: 35 strata / 2866548 legal / 0 errors; 5pc: 73 strata / 88320938 legal / 0 errors)
+Theorem 1 (WHITE_HOLDS_DRAW): 1. d2d3 ForceWin(Black) = Disproven -> data/proofs/microchess_4x5_white_holds_draw.dag (nodes=2991, bytes=64939)
+Theorem 2 (BLACK_HOLDS_DRAW): All 11/11 White openings ForceWin(White) = Disproven -> data/proofs/microchess_4x5_black_holds_draw.dag (nodes=285143, bytes=7548074)
+Independent Verifier: cargo run --release -p microchess-verify
+Soundness Bugs: 0

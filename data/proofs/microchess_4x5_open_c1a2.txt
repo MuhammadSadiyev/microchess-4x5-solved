@@ -1,0 +1,5 @@
+Microchess 4x5 Opening 1. c1a2
+Goal: ForceWin(White)
+Status: Disproven via 1... a4a3 (all_8_disproven_split)
+Aggregate Nodes: 2853076, TB Cutoffs: 278458, WallMs: 12176.40
+Sum TB-DAG Nodes: 57349, Verified: true

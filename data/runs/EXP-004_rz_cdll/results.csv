@@ -1,0 +1,17 @@
+id,regime,variant,status,base_nodes,rz_nodes,node_speedup,base_ms,rz_ms,wall_speedup,base_dag,rz_dag,lemmas_learned,lemma_hits,rz_sib_prunes,irrel_frac,replay_nodes,verifier_ok
+C01_clut_M2_queen,cluttered_mate,Standard8x8,Proven,16,16,1.0000,2.0057,1.5748,1.2736,3,3,2,0,0,0.0000,0,true
+C02_clut_M2_quiet,cluttered_mate,Standard8x8,Disproven,1949,1088,1.7914,40.2272,26.8775,1.4967,979,979,114,375,344,0.8623,2747,true
+C03_clut_M2_bfile,cluttered_mate,Standard8x8,Proven,1,1,1.0000,0.0507,0.0422,1.2014,1,1,1,0,0,0.0000,0,true
+C04_clut_M3_efile,cluttered_mate,Standard8x8,Proven,25,25,1.0000,1.2178,1.2095,1.0069,5,5,3,0,0,0.0000,0,true
+C05_clut_M2_disp,cluttered_mate,Standard8x8,Disproven,2290,1677,1.3655,51.2707,58.9599,0.8696,1258,1258,30,532,613,0.8995,2567,true
+T02_M2_backrank,tactical_mate,Standard8x8,Proven,17,17,1.0000,0.3994,0.3589,1.1128,3,3,2,0,0,0.0000,0,true
+T04_M3_efile,tactical_mate,Standard8x8,Proven,18,18,1.0000,0.4645,0.6465,0.7185,5,5,3,0,0,0.0000,0,true
+T05_M4_efile,tactical_mate,Standard8x8,Proven,26,26,1.0000,0.8202,0.8300,0.9882,7,7,3,0,0,0.0000,0,true
+E04_KPK_opp_disp,endgame_exact,Standard8x8,Disproven,11667,11460,1.0181,22.5627,27.7500,0.8131,487,487,256,160,205,0.1733,1139,true
+E05_KPK_opp_draw,endgame_exact,Standard8x8,Proven,11667,11460,1.0181,42.4448,34.2562,1.2390,487,487,256,160,205,0.1733,1139,true
+M_4x4_start_d6,miniboard,Mini4x4,Disproven,208,202,1.0297,1.0497,1.2323,0.8518,100,100,56,24,3,0.1803,134,true
+M_4x5_start_d6,miniboard,Mini4x5,Disproven,573,549,1.0437,2.3103,2.6752,0.8636,143,148,66,48,7,0.4021,318,true
+M_5x5_start_d5,miniboard,Gardner5x5,Disproven,257,219,1.1735,1.1390,1.1888,0.9581,113,115,14,37,2,0.0400,110,true
+M_5x5_start_d6,miniboard,Gardner5x5,Disproven,2012,1659,1.2128,11.1074,11.8989,0.9335,406,406,94,149,101,0.4922,1296,true
+M_6x6_start_d4,miniboard,LosAlamos6x6,Disproven,229,142,1.6127,1.1969,1.1156,1.0729,124,130,22,25,51,0.8315,204,true
+M_6x6_start_d5,miniboard,LosAlamos6x6,Disproven,520,391,1.3299,3.2750,2.8916,1.1326,234,239,11,94,6,0.0500,252,true

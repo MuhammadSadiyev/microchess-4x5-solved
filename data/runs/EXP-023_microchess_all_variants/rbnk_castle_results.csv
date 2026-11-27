@@ -1,0 +1,12 @@
+opening,status,refuting_reply,replies_tested,replies_total,detail,nodes_expanded,mnps,tb_cutoffs,dag_nodes,wall_ms
+Open_a1a3,Disproven,b5c4,1,6,all_14_disproven_split,4453683,0.2369,731981,81701,18798.34
+Open_d1c2,Disproven,c5b3,1,7,all_11_disproven_split,3226410,0.1367,380973,49947,23601.37
+Open_d2d3,Disproven,a4a3,1,6,all_9_disproven,1133769,0.2950,157652,30401,3843.10
+Open_c1a2,Disproven,a4a3,1,7,all_8_disproven_split,2990985,0.0920,308751,63096,32509.53
+Open_b1a2,Disproven,d5d4,1,3,all_9_disproven_split,1249860,0.0752,132873,33524,16623.67
+Open_b1c2,Disproven,a4a3,1,7,all_11_disproven_split,4837965,0.1520,808089,84074,31818.63
+Open_a1a2,Disproven,a4a3,1,7,all_10_disproven,592785,0.1408,68616,14937,4210.62
+Open_c1b3,Disproven,c5b3,1,7,all_8_disproven,101374,0.0352,19928,3690,2878.93
+Open_c1d3,Disproven,c5d3,1,7,all_7_disproven,62402,0.0179,9862,2734,3481.62
+Open_b1d3,Disproven,b5d3,1,6,all_7_disproven,51587,0.0216,6524,1948,2386.09
+Open_a1a4,Disproven,b5a4,1,7,all_2_disproven,101,0.0001,24,28,1186.68

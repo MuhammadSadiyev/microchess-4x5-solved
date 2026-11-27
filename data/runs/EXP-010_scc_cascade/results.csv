@@ -1,0 +1,8 @@
+id,variant,total_states,num_strata,peak_stratum_states,mem_red,discrepancies,ghi_skips,root_outcome,tropical_cost,dag_nodes,dag_edges,verifier_ok,wall_ms
+3x4_KPK_win,Micro3x4,2447,7,1130,2.1655,0,0,Win(9),10,9,9,true,1.392
+4x4_KPK_win,Mini4x4,7337,7,3480,2.1083,0,0,Win(15),198,72,94,true,3.150
+4x4_KPK_draw,Mini4x4,7337,7,3480,2.1083,0,0,Draw,1,33,56,true,3.008
+4x5_KPK_win,Mini4x5,16900,8,7930,2.1311,0,0,Win(21),7162,205,319,true,9.178
+5x5_KPK_win,Gardner5x5,36510,8,17504,2.0858,0,0,Win(19),352,91,128,true,29.985
+6x6_KPK_win,LosAlamos6x6,124983,8,60768,2.0567,0,0,Win(27),963548,1099,2017,true,172.594
+4x4_KR_vs_KP,Mini4x4,142171,16,40235,3.5335,0,0,Win(13),70,52,63,true,115.350

@@ -1,0 +1,14 @@
+id,goal,status,nodes_expanded,tb_cutoffs,tt_hits,ghi_skips,dag_nodes,dag_edges,cert_bytes,wall_ms,m8_ok
+Root_ForceWin_W,ForceWin(W),Timeout,4671488,171525,18185720,2565344,0,0,0,40001.15,NONE
+Root_ForceWin_B,ForceWin(B),Timeout,2322432,263368,8732489,1191100,0,0,0,25000.20,NONE
+Open_d2d3,ForceWin(W),Timeout,329728,30005,978486,78315,0,0,0,5017.47,NONE
+Open_c1a2,ForceWin(W),Timeout,350208,1744,1192822,63495,0,0,0,5022.87,NONE
+Open_c1b3,ForceWin(W),Timeout,550912,54658,2045274,242684,0,0,0,5056.57,NONE
+Open_c1d3,ForceWin(W),Disproven,282794,12961,1030370,103538,0,0,0,3298.96,NONE
+Open_b1a2,ForceWin(W),Timeout,561152,14918,1681601,298796,0,0,0,5001.87,NONE
+Open_b1c2,ForceWin(W),Timeout,380928,14283,1102342,62385,0,0,0,5015.10,NONE
+Open_b1d3,ForceWin(W),Disproven,268952,10797,1093980,108831,0,0,0,2867.41,NONE
+Open_a1a2,ForceWin(W),Timeout,819200,35615,2493454,311546,0,0,0,5001.99,NONE
+Open_a1a3,ForceWin(W),Timeout,1441792,26590,6646327,976042,0,0,0,5006.19,NONE
+Open_a1a4,ForceWin(W),Disproven,1464,146,2222,82,0,0,0,17.65,NONE
+Open_d1c2,ForceWin(W),Timeout,331776,2208,933134,79258,0,0,0,5017.24,NONE

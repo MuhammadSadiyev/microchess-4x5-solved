@@ -1,0 +1,6 @@
+MICROCHESS 4x5 ALL RULESET VARIANTS MASTER CERTIFICATE
+Shared TB: 108 strata (2..4pc=2866548, 5pc=88320938, 0 errors)
+[1] rbnk_nocastle (Microchess4x5, 'rbnk/p3/4/3P/RBNK w - - 0 1') -> DRAW_PROVEN (EXP-022: 2991 & 285143 nodes)
+[2] knbr_nocastle (Microchess4x5Rot, 'knbr/p3/4/3P/RBNK w - - 0 1') -> DRAW_PROVEN | Perft(1..5)=[11, 95, 805, 6877, 61255] | Proofs=["data/proofs/microchess_4x5_knbr_nocastle_white_holds_draw.dag", "data/proofs/microchess_4x5_knbr_nocastle_black_holds_draw.dag"] | Nodes=[5393, 199399] | Bytes=[125696, 5235182] | SearchNodes=0 | WallMs=5.1
+[3] knbr_castle (Microchess4x5Castle, 'knbr/p3/4/3P/RBNK w Qk - 0 1') -> DRAW_PROVEN | Perft(1..5)=[11, 95, 805, 6877, 61635] | Proofs=["data/proofs/microchess_4x5_knbr_castle_white_holds_draw.dag", "data/proofs/microchess_4x5_knbr_castle_black_holds_draw.dag"] | Nodes=[42334, 241676] | Bytes=[1063713, 6418817] | SearchNodes=33921422 | WallMs=134841.0
+[4] rbnk_castle (Microchess4x5RbnkCastle, 'rbnk/p3/4/3P/RBNK w Qq - 0 1') -> DRAW_PROVEN | Perft(1..5)=[11, 70, 705, 5347, 52282] | Proofs=["data/proofs/microchess_4x5_rbnk_castle_white_holds_draw.dag", "data/proofs/microchess_4x5_rbnk_castle_black_holds_draw.dag"] | Nodes=[3008, 366092] | Bytes=[65712, 9790006] | SearchNodes=18802280 | WallMs=143461.6

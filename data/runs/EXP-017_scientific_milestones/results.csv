@@ -1,0 +1,14 @@
+id,variant,goal,max_ply,status,nodes_expanded,dag_nodes,dag_edges,cert_bytes,wall_ms,m8_ok
+M1_Mini4x4_W_d4,Mini4x4,ForceWin,4,Disproven,51,35,57,2869,0.53,OK
+M2_Mini4x4_W_d6,Mini4x4,ForceWin,6,Disproven,208,100,151,7725,1.60,OK
+M3_Mini4x4_W_d8,Mini4x4,ForceWin,8,Proven,30,7,7,549,0.24,OK
+M4_Mini4x4_D_d6,Mini4x4,ForceDraw,6,Proven,209,100,151,7725,1.52,OK
+M5_Mini4x5_W_d4,Mini4x5,ForceWin,4,Disproven,70,30,46,2407,0.43,OK
+M6_Mini4x5_W_d6,Mini4x5,ForceWin,6,Disproven,626,151,229,11639,3.61,OK
+M7_Gardner5x5_W_d4,Gardner5x5,ForceWin,4,Disproven,126,67,119,5643,0.86,OK
+M8_Gardner5x5_W_d5,Gardner5x5,ForceWin,5,Disproven,254,115,610,19347,2.15,OK
+M9_Gardner5x5_D_d4,Gardner5x5,ForceDraw,4,Proven,125,66,117,5555,2.20,OK
+M10_LosAlamos_W_d4,LosAlamos6x6,ForceWin,4,Disproven,229,124,242,10881,1.94,OK
+M11_LosAlamos_W_d5,LosAlamos6x6,ForceWin,5,Disproven,520,234,1321,41177,5.31,OK
+M12_Std8x8_W_d4,Standard8x8,ForceWin,4,Disproven,815,400,841,36312,13.42,OK
+M13_Std8x8_D_d4,Standard8x8,ForceDraw,4,Proven,793,378,821,34952,29.10,OK

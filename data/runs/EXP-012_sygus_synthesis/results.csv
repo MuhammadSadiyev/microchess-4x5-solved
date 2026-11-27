@@ -1,0 +1,10 @@
+id,variant,goal,oracle_states,raw_2bit_bytes,num_rules,prog_bytes,kolmogorov_ratio,cegis_rounds,weak_solved,counterexamples_left,strong_acc,strong_sample_n,dag_nodes,verifier_ok,build_ms,dsl_program
+S1_3x3_KRvsK,Micro3x3,Win,356,89,5,17,5.24,1,true,0,1.0000,108,1,OK,1.52,"argmax(+60*NegOppMobility -1*DeliversCheck +60*KingChebyshevProx +60*DeliversMate +24*KingOpposition)"
+S2_3x4_KRvsK,Micro3x4,Win,1204,301,4,14,21.50,1,true,0,0.8010,402,5,OK,2.91,"argmax(+60*NegOppMobility +16*KingChebyshevProx +60*FriendlyHeavySafe +2*NegRookBoxArea)"
+S3_4x4_KRvsK,Mini4x4,Win,3636,909,3,11,82.64,2,true,0,0.6636,330,16,OK,29.47,"argmax(+60*NegOppMobility +90*KingChebyshevProx +60*FriendlyHeavySafe)"
+S4_4x5_KRvsK,Mini4x5,Win,8200,2050,6,20,102.50,5,true,0,0.6274,314,64,OK,46.07,"argmax(+16*KingChebyshevProx +60*DeliversMate +60*FriendlyHeavySafe +8*NegRookBoxArea +16*NegOppMobility +1*KingOpposition)"
+S5_5x5_KRvsK,Gardner5x5,Win,17960,4490,6,20,224.50,12,false,31,0.6293,321,0,NONE,276.93,"argmax(+60*KingChebyshevProx +2*NegOppMobility +1*NegRookBoxArea +60*FriendlyHeavySafe +60*DeliversMate -1*DeliversCheck)"
+S6_6x6_KRvsK,LosAlamos6x6,Win,61808,15452,7,23,671.83,12,false,38,0.6737,334,0,NONE,484.58,"argmax(+90*KingChebyshevProx +60*FriendlyHeavySafe +60*NegOppMobility -2*KingOpposition +2*NegRookBoxArea -1*DeliversCheck +60*DeliversMate)"
+S7_8x8_KRvsK,Standard8x8,Win,402676,100669,5,17,5921.71,12,false,215,0.4986,349,0,NONE,302.83,"argmax(+90*KingChebyshevProx +4*NegRookBoxArea +4*NegOppMobility +60*DeliversMate +60*FriendlyHeavySafe)"
+S8_4x4_KQvsK,Mini4x4,Win,3152,788,6,20,39.40,2,true,0,0.6775,276,9,OK,9.09,"argmax(+90*NegOppMobility +16*NegRookBoxArea +60*FriendlyHeavySafe +24*KingChebyshevProx -1*KingOpposition +1*DeliversCheck)"
+S9_4x4_KPK_Draw,Mini4x4,Draw,7337,1835,1,5,367.00,12,false,45,0.9815,108,0,NONE,3.99,"argmax(+60*NegOppMobility)"

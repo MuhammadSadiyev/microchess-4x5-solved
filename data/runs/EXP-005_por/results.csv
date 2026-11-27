@@ -1,0 +1,11 @@
+id,regime,variant,status,comm_frac,indep_frac,base_nodes,por_nodes,node_speedup,base_ms,por_ms,wall_speedup,killer_inj,killer_hits,comm_tt_hits,verifier_ok
+P01_disjoint_pawns,disjoint_wing,Standard8x8,Disproven,0.8835,0.1623,365,365,1.0000,5.0483,2.2447,2.2490,63,57,0,true
+P02_disjoint_knights,disjoint_wing,Standard8x8,Disproven,0.8316,0.2359,436,453,0.9625,3.6926,2.8155,1.3115,66,60,0,true
+P03_closed_center,closed_pos,Standard8x8,Disproven,0.8432,0.2033,324,338,0.9586,2.1565,1.8664,1.1554,7,5,0,true
+T02_M2_backrank,tactical_mate,Standard8x8,Proven,0.5248,0.3031,17,17,1.0000,0.4572,0.4402,1.0386,0,0,0,true
+T04_M3_efile,tactical_mate,Standard8x8,Proven,0.7319,0.4487,18,18,1.0000,0.4632,0.4553,1.0174,0,0,0,true
+T05_M4_efile,tactical_mate,Standard8x8,Proven,0.7677,0.4352,26,26,1.0000,0.8334,0.9438,0.8830,0,0,0,true
+M_4x4_start_d6,miniboard,Mini4x4,Disproven,0.0637,0.0000,208,208,1.0000,1.4218,1.1627,1.2228,0,0,0,true
+M_4x5_start_d6,miniboard,Mini4x5,Disproven,0.1728,0.2058,573,574,0.9983,3.1590,2.8440,1.1108,15,0,0,true
+M_5x5_start_d6,miniboard,Gardner5x5,Disproven,0.2846,0.2846,2012,2016,0.9980,13.8796,14.1666,0.9797,41,2,1,true
+M_6x6_start_d5,miniboard,LosAlamos6x6,Disproven,0.6436,0.6436,520,529,0.9830,3.4195,3.5230,0.9706,85,53,2,true

@@ -1,0 +1,6 @@
+Microchess 4x5 Opening 1. c1b3
+Goal: ForceWin(White)
+Status: Disproven
+Nodes: 4942455, TB Cutoffs: 489914, WallMs: 30872.73
+TB-DAG Nodes: 6011, TB-DAG Verified: true
+Standalone M8: NONE, DAG: (0,0), Bytes: 0

@@ -1,0 +1,15 @@
+part,id,expected,status,strategy,graph_states,safe_states,pdr_iters,ctis,dag_nodes,base_nodes,oracle_nodes,node_speedup,fortress_cutoffs,verifier_ok,wall_ms
+PartA,F1_wall_KQ,ProvenInfinite,ProvenInfinite,Symbolic_Template,1,1,1,0,0,0,0,1.0,0,true,434.423
+PartA,F2_wall_KQR,ProvenInfinite,ProvenInfinite,Symbolic_Template,1,1,1,0,0,0,0,1.0,0,true,471.250
+PartA,F3_wrong_B_hP,ProvenInfinite,ProvenInfinite,Symbolic_Template,1,1,1,0,0,0,0,1.0,0,true,493.020
+PartA,F4_wrong_B_aP,ProvenInfinite,ProvenInfinite,Symbolic_Template,1,1,1,0,0,0,0,1.0,0,true,519.215
+PartA,F5_rook_pawn,ProvenInfinite,ProvenInfinite,PDR_2sq_Cage,1097,1097,0,0,652,0,0,1.0,0,true,2492.176
+PartA,F6_kpk_opp_4x4,ProvenInfinite,ProvenInfinite,PDR_Full,7337,1867,21,5470,33,0,0,1.0,0,true,27.265
+PartA,F7_broken_wall_NEG,RefutedWithCti,RefutedWithCti,Structural_Check_Failed,0,0,0,1,0,0,0,1.0,0,true,1224.387
+PartA,F8_right_B_hP_NEG,RefutedWithCti,RefutedWithCti,Structural_Check_Failed,0,0,0,1,0,0,0,1.0,0,true,1499.167
+PartB,O1_F1_wall_KQ_d8,Match,Match,FortressOracle,0,0,0,0,0,11753,1,11753.0000,1,true,0.031
+PartB,O2_F3_wrong_B_d8,Match,Match,FortressOracle,0,0,0,0,0,3143,1,3143.0000,1,true,0.007
+PartB,O3_F4_wrong_B_aP_d8,Match,Match,FortressOracle,0,0,0,0,0,3852,1,3852.0000,1,true,0.004
+PartB,O4_F5_rook_pawn_d10,Match,Match,FortressOracle,0,0,0,0,0,723,1,723.0000,1,true,0.003
+PartB,O5_F3_pre_entry_d8,Match,Match,FortressOracle,0,0,0,0,0,5648,1,5648.0000,1,true,0.010
+PartB,O6_F1_draw_goal_d8,Match,Match,FortressOracle,0,0,0,0,0,11753,1,11753.0000,1,true,0.004

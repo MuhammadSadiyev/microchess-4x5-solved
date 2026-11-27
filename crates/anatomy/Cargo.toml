@@ -1,0 +1,8 @@
+[package]
+name = "anatomy"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+board-core = { path = "../board-core" }
+proof-core = { path = "../proof-core" }

@@ -1,0 +1,13 @@
+id,variant,base_status,ps_status,base_nodes,ps_nodes,node_speedup,base_ms,ps_ms,time_speedup,m8_ok
+P01_8x8_M2_backrank,Standard8x8,Proven,Proven,17,32,0.5312,0.3657,1.2812,0.2854,OK
+P02_8x8_M2_smother,Standard8x8,Proven,Proven,22,22,1.0000,0.3388,0.5931,0.5712,OK
+P03_8x8_M3_efile,Standard8x8,Proven,Proven,18,22,0.8182,0.4777,1.0012,0.4771,OK
+P04_8x8_M4_efile,Standard8x8,Proven,Proven,26,26,1.0000,1.0927,1.3973,0.7820,OK
+P05_8x8_KQK_m2,Standard8x8,Proven,Proven,10,7,1.4286,0.0419,0.1245,0.3365,OK
+P06_8x8_KRK_m2,Standard8x8,Proven,Proven,11,39,0.2821,0.0382,0.2022,0.1889,OK
+P07_8x8_KPK_win,Standard8x8,Proven,Proven,46,10,4.6000,0.1248,0.0961,1.2986,OK
+P08_8x8_KPK_draw_dis,Standard8x8,Disproven,Disproven,3936,7061,0.5574,7.8573,38.5878,0.2036,OK
+P09_8x8_KPK_draw_def,Standard8x8,Proven,Proven,3936,14683,0.2681,7.5940,53.3272,0.1424,OK
+P10_4x4_KRK_exact,Mini4x4,Proven,Proven,61,17,3.5882,0.1705,0.1056,1.6146,OK
+P11_4x5_KRK_m8,Mini4x5,Proven,Proven,289,83,3.4819,0.5849,0.4847,1.2067,OK
+P12_5x5_KRK_m8,Gardner5x5,Disproven,Disproven,9139,13999,0.6528,18.3061,63.3953,0.2888,OK

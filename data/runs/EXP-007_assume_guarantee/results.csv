@@ -1,0 +1,11 @@
+id,expected_coupled,contract_held,active_pieces,external_pieces,status,base_nodes,ag_local_nodes,ag_lift_nodes,ag_total_nodes,node_speedup,base_ms,ag_ms,wall_speedup,verifier_ok
+AG01_dec_M2_pawns,false,true,11,4,Disproven,1792,1314,9,1323,1.3545,101.8677,124.2277,0.8200,true
+AG02_dec_M2_qside_N,false,true,11,7,Disproven,1954,1314,13,1327,1.4725,87.6753,71.0672,1.2337,true
+AG03_dec_M2_backrank,false,true,11,6,Proven,18,17,0,17,1.0588,1.3709,1.0005,1.3702,true
+AG04_dec_M2_smoth,false,true,7,6,Proven,1,1,0,1,1.0000,0.0754,0.1802,0.4184,true
+AG05_dec_M2_clut_b,false,false,11,6,Disproven,1680,1680,0,1680,1.0000,61.3971,76.1373,0.8064,true
+AG06_dec_M2_disp,false,true,11,6,Disproven,35,33,0,33,1.0606,0.3220,1.3704,0.2350,true
+AG07_dec_M2_doubleP,false,true,11,7,Proven,19,17,0,17,1.1176,2.3055,1.0654,2.1640,true
+AG08_cpl_Ra8_behind,true,false,11,5,Proven,1,1,0,1,1.0000,0.0689,0.1729,0.3985,true
+AG09_cpl_Nd6_hop,true,true,12,4,Disproven,1969,1554,4,1558,1.2638,111.8101,122.5838,0.9121,true
+AG10_cpl_M3_long,true,false,11,6,Proven,19,19,0,19,1.0000,5.2577,5.5436,0.9484,true

@@ -1,0 +1,10 @@
+/target/
+*.tmp
+*.bak
+py-lab/.venv/
+py-lab/__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+data/tb/
+release/

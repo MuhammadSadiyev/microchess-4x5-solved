@@ -1,0 +1,7 @@
+[package]
+name = "microchess-verify"
+version = "0.1.0"
+edition = "2021"
+description = "Zero-dependency independent mathematical verifier for Microchess 4x5 (rbnk/p3/4/3P/RBNK) proofs and <=5-piece tablebases."
+
+[dependencies]

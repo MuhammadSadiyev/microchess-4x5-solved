@@ -1,0 +1,13 @@
+[package]
+name = "unified-prover"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+board-core = { path = "../board-core" }
+proof-core = { path = "../proof-core" }
+anatomy = { path = "../anatomy" }
+solvers = { path = "../solvers" }
+invariants = { path = "../invariants" }
+retro = { path = "../retro" }
+neuro-sp = { path = "../neuro-sp" }

@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+title: "Independently Machine-Checked Weak Solutions for All Four Rulesets of 4x5 Microchess"
+message: "If you verify or build upon these proof certificates or independent verifier, please cite this work using the metadata below."
+type: software
+authors:
+  - family-names: "Sadiev"
+    given-names: "Mukhammad"
+    orcid: "https://orcid.org/0009-0003-0959-567X"
+repository-code: "https://github.com/MuhammadSadiyev/microchess-4x5-solved"
+doi: "10.5281/zenodo.XXXXXXX" # Replace with live Zenodo DOI after Step 4
+license: MIT
+version: "1.0.0"
+date-released: "2026-11-27"
+keywords:
+  - "Microchess 4x5"
+  - "minichess"
+  - "weakly solved game"
+  - "df-pn"
+  - "retrograde analysis"
+  - "endgame tablebases"
+  - "machine-checked proof"
+  - "zero-dependency verifier"
+abstract: >-
+  Complete, independently machine-checked weak solutions showing that all four
+  published ruleset variants of 4x5 Microchess (rbnk and knbr initial arrays,
+  with and without castling) have exact game-theoretic value Draw, certified via
+  a shared 108-stratum <=5-piece retrograde tablebase (91,187,486 legal states),
+  eight SHA-256-sealed strategy-DAG proofs, and the zero-dependency microchess-verify
+  auditor.

@@ -1,0 +1,20 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/board-core",
+    "crates/proof-core",
+    "crates/anatomy",
+    "crates/solvers",
+    "crates/invariants",
+    "crates/retro",
+    "crates/neuro-sp",
+    "crates/unified-prover",
+    "crates/microchess-solver",
+    "crates/bench-lab",
+    "crates/microchess-verify",
+]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1

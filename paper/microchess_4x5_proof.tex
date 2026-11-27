@@ -1,10 +1,16 @@
 \documentclass[11pt,a4paper]{article}
 
+\ifdefined\pdfgentounicode
+  \pdfgentounicode=1
+\fi
+
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
+\usepackage{lmodern}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{booktabs}
 \usepackage{array}
+\usepackage{graphicx}
 \usepackage{geometry}
 \usepackage{hyperref}
 \usepackage{xcolor}
@@ -42,7 +48,7 @@
 \maketitle
 
 \begin{abstract}
-We present complete, independently machine-checked weak solutions for all four published ruleset variants of Dan Glimne's $4\times 5$ Microchess: both the \texttt{rbnk} and \texttt{knbr} initial piece arrangements, each analyzed both without castling (\texttt{Fairy-Stockfish [microchess:gardner]}, PyChess, Green Chess) and with back-rank castling (\texttt{Qk} and \texttt{Qq}). For every one of the four variants, we prove that the exact game-theoretic value under optimal play is \textbf{Draw} ($1/2\text{--}1/2$). Our proofs combine a shared 108-stratum complete reachable $\le 5$-piece retrograde distance-to-mate (DTM) tablebase comprising $91{,}187{,}486$ legal states ($454.79\text{ MiB}$), a cycle-conditioned $\mathrm{df\text{-}pn}(1+\varepsilon)$ solver with halfmove-clock monotonicity and $6$-core ply-decomposed $\mathrm{AND/OR}$ opening refutation, and an exact \emph{Castling Monotonicity Lemma} permitting sound zero-bug tablebase cutoffs whenever the defender's opponent retains no castling rights. Each variant yields two compact, self-contained directed acyclic graph (\texttt{.dag}) strategy certificates totaling $2{,}991$--$366{,}092$ nodes. All eight SHA-256-sealed proof certificates and all $108$ tablebase strata are verified by \texttt{microchess-verify}, a standalone zero-dependency Rust auditor built upon a separate 2D board representation, collision-free exact $22$-byte state keys, and exhaustive retrograde Bellman equation checking across all $91{,}187{,}486$ legal states with zero soundness errors.
+We present complete, independently machine-checked weak solutions for all four published ruleset variants of Dan Glimne's $4\times 5$ Microchess: both the \texttt{rbnk} and \texttt{knbr} initial piece arrangements, each analyzed both without castling (\texttt{Fairy-Stockfish [microchess:gardner]}, PyChess, Green Chess) and with back-rank castling (\texttt{Qk} and \texttt{Qq}). For every one of the four variants, we prove that the exact game-theoretic value under optimal play is \textbf{Draw} ($1/2\text{--}1/2$). Our proofs combine a shared 108-stratum complete reachable $\le 5$-piece retrograde distance-to-mate (DTM) tablebase comprising $91{,}187{,}486$ legal states ($454.79\text{ MiB}$), a cycle-conditioned $\mathrm{df\text{-}pn}(1+\varepsilon)$ solver with halfmove-clock monotonicity and $6$-core ply-decomposed $\mathrm{AND/OR}$ opening refutation, and an exact \emph{Castling Monotonicity Lemma} permitting sound zero-bug tablebase cutoffs whenever the defender's opponent retains no castling rights. Solving all four variants requires $630.55\text{ s}$ ($10.51\text{ min}$) of core search time across $121{,}664{,}748$ nodes and yields two compact, self-contained directed acyclic graph (\texttt{.dag}) strategy certificates per variant ($2{,}991$--$366{,}092$ nodes). All eight SHA-256-sealed proof certificates and all $108$ tablebase strata are verified by \texttt{microchess-verify}, a standalone zero-dependency Rust auditor built upon a separate 2D board representation, collision-free exact $22$-byte state keys, and exhaustive retrograde Bellman equation checking across all $91{,}187{,}486$ legal states in $263.95\text{ s}$ ($271.17\text{ s}$ total) with zero soundness errors.
 \end{abstract}
 
 \section{Introduction}
@@ -69,17 +75,17 @@ Across all four variants, play occurs on a $4\times 5$ board (files \texttt{a--d
 
 For the castling-enabled variants (\texttt{Qk} and \texttt{Qq}), castling shifts the King two files toward the Rook while moving the Rook onto the square passed by the King (provided neither piece has moved, intervening squares are empty, and the King does not start in, pass through, or land in check):
 \begin{itemize}
-    \item White queenside (\texttt{Q}): King \texttt{d1}$\to$\texttt{b1}, Rook \texttt{a1}$\to$\texttt{c1}.
-    \item Black kingside in \texttt{knbr} (\texttt{k}): King \texttt{a5}$\to$\texttt{c5}, Rook \texttt{d5}$\to$\texttt{b5}.
-    \item Black queenside in \texttt{rbnk} (\texttt{q}): King \texttt{d5}$\to$\texttt{b5}, Rook \texttt{a5}$\to$\texttt{c5}.
+    \item White queenside (\texttt{Q}): King \texttt{d1} $\to$ \texttt{b1}, Rook \texttt{a1} $\to$ \texttt{c1}.
+    \item Black kingside in \texttt{knbr} (\texttt{k}): King \texttt{a5} $\to$ \texttt{c5}, Rook \texttt{d5} $\to$ \texttt{b5}.
+    \item Black queenside in \texttt{rbnk} (\texttt{q}): King \texttt{d5} $\to$ \texttt{b5}, Rook \texttt{a5} $\to$ \texttt{c5}.
 \end{itemize}
 
 \begin{table}[htbp]
 \centering
 \caption{Exact ruleset configurations and independently verified $\mathrm{Perft}(1\dots 5)$ counts.}
 \label{tab:rulesets}
-\small
-\begin{tabular}{@{}llccccc@{}}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llcrrrrr@{}}
 \toprule
 Slug & Starting FEN & Castling & $\mathrm{Perft}(1)$ & $\mathrm{Perft}(2)$ & $\mathrm{Perft}(3)$ & $\mathrm{Perft}(4)$ & $\mathrm{Perft}(5)$ \\
 \midrule
@@ -88,12 +94,13 @@ Slug & Starting FEN & Castling & $\mathrm{Perft}(1)$ & $\mathrm{Perft}(2)$ & $\m
 \texttt{knbr\_castle}   & \texttt{knbr/p3/4/3P/RBNK w Qk - 0 1} & Yes (\texttt{Qk}) & 11 & 95 & 805 & 6,877 & 61,635 \\
 \texttt{rbnk\_castle}   & \texttt{rbnk/p3/4/3P/RBNK w Qq - 0 1} & Yes (\texttt{Qq}) & 11 & 70 & 705 & 5,347 & 52,282 \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table}
 
 Table~\ref{tab:rulesets} reports $\mathrm{Perft}(1\dots 5)$ verified independently by both our bitboard engine (\texttt{board-core}, plus $\mathrm{Perft}(6)=424{,}452$ for \texttt{rbnk\_nocastle}) and the separate 2D array engine inside \texttt{microchess-verify}.
 
-\section{Complete Reachable $\le 5$-Piece Retrograde Tablebase}
+\section{Complete Reachable \texorpdfstring{$\le 5$}{<=5}-Piece Retrograde Tablebase}
 
 From the starting material $\mathrm{KRBNP}$ vs.\ $\mathrm{krbnp}$ (no castling, single pawn per side), the set of reachable $5$-piece canonical material signatures forms a strict pawn-monotone DAG partitioned into three layers by total pawn count $p \in \{0,1,2\}$:
 \begin{itemize}
@@ -101,7 +108,7 @@ From the starting material $\mathrm{KRBNP}$ vs.\ $\mathrm{krbnp}$ (no castling, 
     \item \textbf{$5$-piece complete reachable closure ($73$ canonical strata):} $46$ pawnless strata ($p=0$), $24$ single-pawn strata ($p=1$), and $3$ two-pawn strata ($p=2$) where each side obeys $q + (r-1)^+ + (b-1)^+ + (n-1)^+ \le 1 - p$ and total non-king pieces $=3$, totaling $88{,}320{,}938$ legal states ($445.56\text{ MiB}$, $\max\mathrm{DTM}=93$).
 \end{itemize}
 
-Each canonical stratum (with color symmetry $w \ge b$ and rank reflection $r \mapsto 4 - r$, plus duplicate-piece symmetry compression \texttt{dup01} / \texttt{dup12}) is serialized in the compact \texttt{MTB1} binary format ($1$ byte per indexed state encoding illegal, draw, or $\mathrm{Win}(d)$/$\mathrm{Loss}(d)$ DTM) for a combined footprint of $454.79\text{ MiB}$ across $108$ \texttt{.tb} files ($91{,}187{,}486$ legal positions).
+Each canonical stratum (with color symmetry $w \ge b$ and rank reflection $r \mapsto 4 - r$, plus duplicate-piece symmetry compression \texttt{dup01} / \texttt{dup12}) is serialized in the compact \texttt{MTB1} binary format ($1$ byte per indexed state encoding illegal, draw, or $\mathrm{Win}(d)$/$\mathrm{Loss}(d)$ DTM) for a combined footprint of $454.79\text{ MiB}$ ($476{,}884{,}104\text{ bytes}$) across $108$ \texttt{.tb} files ($91{,}187{,}486$ legal positions).
 
 \section{Search Architecture and Castling Monotonicity}
 
@@ -126,24 +133,32 @@ Both our solver (\texttt{dfpn\_tb.rs}) and the independent verifier (\texttt{mic
 
 \section{Proof Format and Zero-Dependency Independent Verification}
 
-Every closed theorem is exported in deterministic ASCII format (\texttt{\# MICROCHESS\_4X5\_PROOF\_V1}), rooted at node \texttt{0} (\texttt{start\_fen}). Each line encodes `<idx> <C|U> <uci>:<N<child>|T|B>...`, where \texttt{C} (Choice) nodes specify exactly one legal witness move, \texttt{U} (Universal) nodes enumerate all legal opponent replies without omission or duplication, \texttt{T} denotes an exact terminal position (checkmate, stalemate, insufficient material, threefold repetition, or $\mathrm{hmc}\ge 100$), and \texttt{B} denotes a $\le 5$-piece tablebase leaf.
+Every closed theorem is exported in deterministic ASCII format (\texttt{\# MICROCHESS\_4X5\_PROOF\_V1}), rooted at node \texttt{0} (\texttt{start\_fen}). Each line encodes \texttt{<idx> <C|U> <uci>:<N<child>|T|B>...}, where \texttt{C} (Choice) nodes specify exactly one legal witness move, \texttt{U} (Universal) nodes enumerate all legal opponent replies without omission or duplication, \texttt{T} denotes an exact terminal position (checkmate, stalemate, insufficient material, threefold repetition, or $\mathrm{hmc} \ge 100$), and \texttt{B} denotes a $\le 5$-piece tablebase leaf.
 
 To eliminate circular trust, \texttt{microchess-verify} links \emph{zero} external crates and shares no code with the solver:
 \begin{itemize}
     \item \textbf{Audit 1 (Independent Move Generation):} Verifies $\mathrm{Perft}$ parity directly on a $4\times 5$ two-dimensional array board.
-    \item \textbf{Audit 2 (Exhaustive Retrograde Bellman Check):} Decodes every legal index across the $108$ \texttt{.tb} files and checks $\mathrm{Win}(d) \iff \exists\,\text{child}\;\mathrm{Loss}(d-1)$, $\mathrm{Loss}(d) \iff \forall\,\text{child}\;\mathrm{Win}(k) \land \max k = d-1$, and $\mathrm{Draw} \iff \neg\exists\,\mathrm{Loss} \land \exists\,\mathrm{Draw}$. Under \texttt{--full-tb-audit}, all $2{,}866{,}548$ ($2\text{--}4\text{pc}$) and $88{,}320{,}938$ ($5\text{pc}$) legal states are checked exhaustively.
+    \item \textbf{Audit 2 (Exhaustive Retrograde Bellman Check):} Decodes every legal index $s$ across the $108$ \texttt{.tb} files and checks the exact retrograde Bellman equations over legal child positions $c \in \mathrm{succ}(s)$:
+    \begin{align*}
+        \mathrm{Win}(d) &\iff \bigl(\exists\, c \in \mathrm{succ}(s) : c = \mathrm{Loss}(d - 1)\bigr) \land \bigl(\forall\, c \in \mathrm{succ}(s) : c = \mathrm{Loss}(k) \implies k \ge d - 1\bigr), \\
+        \mathrm{Loss}(d) &\iff \bigl(\forall\, c \in \mathrm{succ}(s) : c = \mathrm{Win}(k_c)\bigr) \land \Bigl(d = 1 + \max_{c \in \mathrm{succ}(s)} k_c\Bigr), \\
+        \mathrm{Draw} &\iff \bigl(\neg\exists\, c \in \mathrm{succ}(s) : c = \mathrm{Loss}(\cdot)\bigr) \land \bigl(\exists\, c \in \mathrm{succ}(s) : c = \mathrm{Draw}\bigr).
+    \end{align*}
+    Under \texttt{--full-tb-audit}, all $2{,}866{,}548$ ($2\text{--}4\text{pc}$) and $88{,}320{,}938$ ($5\text{pc}$) legal states are checked exhaustively.
     \item \textbf{Audit 3 (Collision-Free Strategy Replay):} Replays each \texttt{.dag} file from the starting FEN using an exact $22$-byte board key (zero hashing), verifying move legality, universal coverage, strict checkmate vs.\ draw termination, exact castling monotonicity at \texttt{B} leaves, full Bellman consistency of every unique TB leaf cited by the proof, and FIPS 180-4 SHA-256 digests.
 \end{itemize}
 
 \section{Experimental Results}
 
-All experiments were executed on an x86-64 Windows workstation using Rust (`opt-level = 3`, `lto = true`, `codegen-units = 1`). All $40/40$ workspace unit tests passed with zero warnings.
+All experiments were executed on a $6$-core x86-64 Windows workstation using Rust (\texttt{opt-level = 3}, \texttt{lto = true}, \texttt{codegen-units = 1}). All $40/40$ workspace unit tests passed with zero warnings.
+
+\subsection{Certificate Complexity and Opening Refutations}
 
 \begin{table}[htbp]
 \centering
 \caption{Complete independently verified weak solutions across all four $4\times 5$ Microchess variants.}
 \label{tab:master}
-\footnotesize
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}llrrrrrr@{}}
 \toprule
 Variant & Proof File Role & Nodes & Edges & Terminals (\texttt{T}) & TB Leaves (Unique) & Cycles & Size (Bytes) \\
@@ -160,40 +175,64 @@ Variant & Proof File Role & Nodes & Edges & Terminals (\texttt{T}) & TB Leaves (
 \texttt{rbnk\_castle}   & \texttt{WHITE\_HOLDS\_DRAW} (\texttt{1. d2d3}) & 3,008 & 4,767 & 162 & 1,225 (1,128) & 123 & 65,712 \\
 \texttt{rbnk\_castle}   & \texttt{BLACK\_HOLDS\_DRAW} (11/11) & 366,092 & 591,249 & 19,710 & 139,185 (67,337) & 17,149 & 9,790,006 \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table}
 
 \begin{table}[htbp]
 \centering
 \caption{Opening-by-opening upper-bound refutations (\texttt{ForceWin(White) = Disproven}) for canonical \texttt{rbnk\_nocastle} (\texttt{EXP-022}).}
 \label{tab:rbnk_openings}
-\small
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lllrrrr@{}}
 \toprule
 White Opening & Refuting Reply & Detail & Sub-DAG Nodes & Search Nodes & TB Cutoffs & Wall (ms) \\
 \midrule
-\texttt{1. a1a4} & \texttt{1... b5a4} & \texttt{all\_2\_disproven} & 28 & 101 & 24 & 846.24 \\
-\texttt{1. b1d3} & \texttt{1... b5d3} & \texttt{all\_7\_disproven} & 1,748 & 34,831 & 5,278 & 2,285.78 \\
-\texttt{1. c1d3} & \texttt{1... c5d3} & \texttt{all\_7\_disproven} & 2,700 & 60,623 & 10,146 & 2,623.55 \\
-\texttt{1. c1b3} & \texttt{1... c5b3} & \texttt{all\_8\_disproven} & 4,008 & 98,979 & 19,399 & 3,344.60 \\
-\texttt{1. d2d3} & \texttt{1... a4a3} & \texttt{all\_9\_disproven} & 30,176 & 1,180,790 & 158,333 & 1,262.51 \\
-\texttt{1. a1a2} & \texttt{1... a4a3} & \texttt{all\_10\_disproven} & 14,626 & 567,108 & 64,797 & 3,982.26 \\
-\texttt{1. b1c2} & \texttt{1... a4a3} & \texttt{all\_11\_disproven} & 40,550 & 1,878,077 & 202,398 & 8,980.96 \\
-\texttt{1. b1a2} & \texttt{1... b5c4} & \texttt{all\_8\_disproven\_split} & 27,162 & 1,095,148 & 200,280 & 10,314.86 \\
-\texttt{1. c1a2} & \texttt{1... a4a3} & \texttt{all\_8\_disproven\_split} & 57,352 & 2,853,076 & 278,458 & 13,609.90 \\
-\texttt{1. d1c2} & \texttt{1... d5d4} & \texttt{all\_10\_disproven\_split} & 39,683 & 2,087,376 & 260,791 & 14,187.48 \\
-\texttt{1. a1a3} & \texttt{1... b5c4} & \texttt{all\_14\_disproven\_split} & 67,098 & 2,948,685 & 488,643 & 16,542.06 \\
+\texttt{1. a1a4} & \mbox{\texttt{1... b5a4}} & \texttt{all\_2\_disproven} & 28 & 101 & 24 & 846.24 \\
+\texttt{1. b1d3} & \mbox{\texttt{1... b5d3}} & \texttt{all\_7\_disproven} & 1,748 & 34,831 & 5,278 & 2,285.78 \\
+\texttt{1. c1d3} & \mbox{\texttt{1... c5d3}} & \texttt{all\_7\_disproven} & 2,700 & 60,623 & 10,146 & 2,623.55 \\
+\texttt{1. c1b3} & \mbox{\texttt{1... c5b3}} & \texttt{all\_8\_disproven} & 4,008 & 98,979 & 19,399 & 3,344.60 \\
+\texttt{1. d2d3} & \mbox{\texttt{1... a4a3}} & \texttt{all\_9\_disproven} & 30,176 & 1,180,790 & 158,333 & 1,262.51 \\
+\texttt{1. a1a2} & \mbox{\texttt{1... a4a3}} & \texttt{all\_10\_disproven} & 14,626 & 567,108 & 64,797 & 3,982.26 \\
+\texttt{1. b1c2} & \mbox{\texttt{1... a4a3}} & \texttt{all\_11\_disproven} & 40,550 & 1,878,077 & 202,398 & 8,980.96 \\
+\texttt{1. b1a2} & \mbox{\texttt{1... b5c4}} & \texttt{all\_8\_disproven\_split} & 27,162 & 1,095,148 & 200,280 & 10,314.86 \\
+\texttt{1. c1a2} & \mbox{\texttt{1... a4a3}} & \texttt{all\_8\_disproven\_split} & 57,352 & 2,853,076 & 278,458 & 13,609.90 \\
+\texttt{1. d1c2} & \mbox{\texttt{1... d5d4}} & \texttt{all\_10\_disproven\_split} & 39,683 & 2,087,376 & 260,791 & 14,187.48 \\
+\texttt{1. a1a3} & \mbox{\texttt{1... b5c4}} & \texttt{all\_14\_disproven\_split} & 67,098 & 2,948,685 & 488,643 & 16,542.06 \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table}
 
-Table~\ref{tab:sha256} records the exact SHA-256 checksums for every exported certificate, and Listing~\ref{lst:repro} gives the complete reproduction commands. Notice that \texttt{microchess-verify} verifies all eight certificates and Perft counts in $27.10\text{ s}$ (standard run), while \texttt{--full-tb-audit} exhaustively Bellman-audits all $91{,}187{,}486$ tablebase states in $263.95\text{ s}$ ($271.17\text{ s}$ total wall time, $0$ errors).
+\subsection{Computational Efficiency and Total Solving Time}
+
+Table~\ref{tab:timing} summarizes total search effort across all four rulesets. On our $6$-core workstation, solving both bounds across all four rulesets ($44$ legal opening branches plus $4$ lower-bound proofs) required only $630.55\text{ s}$ ($10.51\text{ min}$) of core solving time ($692.3\text{ s}$ or $11.54\text{ min}$ end-to-end including exploratory lower-bound timeout probes and \texttt{.dag} serialization) over $121{,}664{,}748$ nodes. Standard independent verification via \texttt{microchess-verify} completes in $27.10\text{ s}$, while \texttt{--full-tb-audit} exhaustively Bellman-audits all $91{,}187{,}486$ tablebase states in $263.95\text{ s}$ ($271.17\text{ s}$ total wall time, $0$ errors). Table~\ref{tab:sha256} lists the cryptographic SHA-256 checksums of all eight exported proof certificates.
+
+\begin{table}[htbp]
+\centering
+\caption{Solver computational effort across all four variants (\texttt{EXP-022} and \texttt{EXP-023}).}
+\label{tab:timing}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Variant & LB Nodes & LB Time (s) & UB Nodes (11 openings) & UB TB Cutoffs & UB Time (s) & Total Core Solve (s) \\
+\midrule
+\texttt{rbnk\_nocastle} & 99,801    & 0.22  & 12,804,794  & 1,688,547  & 77.98  & 78.20  \\
+\texttt{knbr\_nocastle} & 247,058   & 1.40  & 52,985,642  & 8,098,807  & 259.65 & 261.05 \\
+\texttt{knbr\_castle}   & 2,803,751 & 15.55 & 33,921,422  & 5,446,396  & 133.78 & 149.33 \\
+\texttt{rbnk\_castle}   & 101,359   & 0.63  & 18,700,921  & 2,625,273  & 141.34 & 141.97 \\
+\midrule
+\textbf{Total (4 variants)} & \textbf{3,251,969} & \textbf{17.80} & \textbf{118,412,779} & \textbf{17,859,023} & \textbf{612.75} & \textbf{630.55} ($10.51\text{ min}$) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
 
 \begin{table}[htbp]
 \centering
 \caption{Cryptographic SHA-256 digests of all eight exported \texttt{.dag} proof certificates.}
 \label{tab:sha256}
-\scriptsize
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}ll@{}}
 \toprule
 File (\texttt{data/proofs/...}) & SHA-256 Digest \\
@@ -207,7 +246,8 @@ File (\texttt{data/proofs/...}) & SHA-256 Digest \\
 \texttt{microchess\_4x5\_rbnk\_castle\_white\_holds\_draw.dag} & \texttt{8715ad02c429613910c0b4134e66228f8de100487fd9efda5120eb337c96e7dc} \\
 \texttt{microchess\_4x5\_rbnk\_castle\_black\_holds\_draw.dag} & \texttt{6eb78448f45087d06185775dec78e72a92e99bf7d8d13d9f78316cb1d5c7b0f9} \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table}
 
 \section{Reproducibility and Artifact Availability}

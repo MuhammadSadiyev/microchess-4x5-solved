@@ -2,7 +2,7 @@
 
 **Exact Game-Theoretic Value across all 4 published ruleset variants: `DRAW` (`1/2 – 1/2`)**  
 **Independent Verification Status:** `INDEPENDENTLY_VERIFIED_ALL_VARIANTS_CLOSED (4 variants)` · `40/40` workspace tests passing · `91,187,486` (`2,866,548` + `88,320,938`) TB states 100% exhaustively Bellman-audited (`263.95 s`, `0` errors)  
-**Author:** Mukhammad Sadiev ([ORCID: 0009-0003-0959-567X](https://orcid.org/0009-0003-0959-567X)) · Contact: `turunju8899@gmail.com`
+**Author:** Mukhammad Sadiev ([ORCID: 0009-0003-0959-567X](https://orcid.org/0009-0003-0959-567X)) · **DOI:** [10.5281/zenodo.24579901](https://doi.org/10.5281/zenodo.24579901) · Contact: `turunju8899@gmail.com`
 
 ---
 
@@ -81,7 +81,7 @@ If you use these proofs, tablebases, or the independent verifier in academic or 
   title  = {Independently Machine-Checked Weak Solutions for All Four Rulesets of 4x5 Microchess},
   author = {Mukhammad Sadiev},
   year   = {2026},
-  note   = {ORCID: 0009-0003-0959-567X. Software and proof certificates archived on Zenodo, DOI: 10.5281/zenodo.XXXXXXX},
+  note   = {ORCID: 0009-0003-0959-567X. Software and proof certificates archived on Zenodo, DOI: 10.5281/zenodo.24579901},
   url    = {https://github.com/MuhammadSadiyev/microchess-4x5-solved}
 }
 ```

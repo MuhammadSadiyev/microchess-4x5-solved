@@ -7,7 +7,7 @@ authors:
     given-names: "Mukhammad"
     orcid: "https://orcid.org/0009-0003-0959-567X"
 repository-code: "https://github.com/MuhammadSadiyev/microchess-4x5-solved"
-doi: "10.5281/zenodo.XXXXXXX" # Replace with live Zenodo DOI after Step 4
+doi: "10.5281/zenodo.24579901"
 license: MIT
 version: "1.0.0"
 date-released: "2026-11-27"

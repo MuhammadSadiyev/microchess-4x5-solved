@@ -99,9 +99,9 @@ Kombinatorik o'yinlar va shaxmat variantlarining yechilishi rasman tan olinadiga
 >
 > Please consider our manuscript titled *"Independently Machine-Checked Weak Solutions for All Four Rulesets of 4×5 Microchess"* for publication.
 >
-> We prove that all four published rulesets of Dan Glimne's 4×5 Microchess (both `rbnk` and `knbr` layouts, with and without castling) have exact game-theoretic value **Draw**. Our proofs are backed by a shared 108-stratum <=5-piece retrograde tablebase (91,187,486 legal states, exhaustively Bellman-audited), an exact Castling Monotonicity Lemma, eight SHA-256-sealed strategy-DAG certificates, and a zero-dependency independent Rust verifier (`microchess-verify`) that checks all 91.19M tablebase entries and replays all eight proofs in ~27 seconds (or full audit in one command). All source code and certificates are publicly archived under MIT license at `<GitHub URL>` / `<Zenodo DOI>`.
+> We prove that all four published rulesets of Dan Glimne's 4×5 Microchess (both `rbnk` and `knbr` layouts, with and without castling) have exact game-theoretic value **Draw**. Our proofs are backed by a shared 108-stratum <=5-piece retrograde tablebase (91,187,486 legal states, exhaustively Bellman-audited), an exact Castling Monotonicity Lemma, eight SHA-256-sealed strategy-DAG certificates, and a zero-dependency independent Rust verifier (`microchess-verify`) that checks all 91.19M tablebase entries and replays all eight proofs in ~27 seconds (or full audit in one command). All source code and certificates are publicly archived under MIT license at `<GitHub URL>` / `https://doi.org/10.5281/zenodo.24579901`.
 >
-> All source code and certificates are publicly archived under MIT license at `https://github.com/MuhammadSadiyev/microchess-4x5-solved` / `<Zenodo DOI>`.
+> All source code and certificates are publicly archived under MIT license at `https://github.com/MuhammadSadiyev/microchess-4x5-solved` / `https://doi.org/10.5281/zenodo.24579901`.
 >
 > Sincerely, `Mukhammad Sadiev` (`ORCID: 0009-0003-0959-567X`, `turunju8899@gmail.com`)
 
@@ -165,7 +165,7 @@ Ilmiy hamjamiyatning eng tezkor tekshiruvi forumlar orqali bo'ladi. Repozitoriya
 - [x] Lokal Git kommit, `v1.0.0` tegi va GitHub `origin` (`https://github.com/MuhammadSadiyev/microchess-4x5-solved.git`) tayyorlandi
 - [ ] GitHub'da bo'sh `microchess-4x5-solved` repozitoriyasini yaratib `git push -u origin main --tags` bajarildi
 - [ ] Overleaf da `paper/microchess_4x5_proof.tex` PDF ga yig'ildi
-- [ ] Zenodo da DOI olindi va `microchess_4x5_tb_108strata.zip` yuklandi
+- [x] Zenodo da rasmiy DOI (`10.5281/zenodo.24579901`) band qilindi va fayllarga muhrlandi (`microchess_4x5_tb_108strata.zip` + PDF yuklashga tayyor)
 - [ ] arXiv (va/yoki OSF/Zenodo preprint) da maqola e'lon qilindi
 - [ ] ICGA Journal (yoki CG/ACG) ga maqola yuborildi
 - [ ] TalkChess, Fairy-Stockfish Discussions va ChessVariants.org da mustaqil tekshiruv e'loni joylandi
